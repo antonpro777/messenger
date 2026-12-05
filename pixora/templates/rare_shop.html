@@ -26,7 +26,7 @@
   <div class="rare-detail-preview rare-{{ selected.style }}"><span>{{ selected.character }}</span><b>{{ selected.name }}</b><small>RARE ORIGINAL SERIES</small></div>
   {% if available_editions %}
   <form class="rare-buy-form" method="post" action="{{ url_for('buy_rare_gift') }}">
-    <label>Номер экземпляра<select name="edition_id" id="rare-edition" required>{% for edition in available_editions %}<option value="{{ edition.id }}" data-serial="{{ edition.serial_number }}">#{{ "%04d"|format(edition.serial_number) }} · {{ edition.minted_at.strftime('%d.%m.%Y %H:%M') }}</option>{% endfor %}</select></label>
+    <label>Номер экземпляра<select name="edition_id" id="rare-edition" required>{% for edition in available_editions %}<option value="{{ edition.id }}" data-serial="{{ edition.serial_number }}" data-aurora="{{ edition_price(edition, 'aurora') }}" data-neon="{{ edition_price(edition, 'neon') }}" data-ocean="{{ edition_price(edition, 'ocean') }}" data-obsidian="{{ edition_price(edition, 'obsidian') }}" data-prism="{{ edition_price(edition, 'prism') }}">#{{ "%04d"|format(edition.serial_number) }} · {{ edition.minted_at.strftime('%d.%m.%Y %H:%M') }}</option>{% endfor %}</select></label>
     <label>Фон<select name="background" id="rare-background" required>{% for bg_key, bg in rare_backgrounds.items() %}<option value="{{ bg_key }}">{{ bg.name }} · +{{ bg.extra }} фонов</option>{% endfor %}</select></label>
     <label>Кому подарить <small>(оставь пустым, чтобы купить себе)</small><input name="recipient" placeholder="username получателя"></label>
     <div class="rare-price-preview"><small>СТОИМОСТЬ</small><b id="rare-price">20 000 фонов + фон</b><span>Цена рассчитывается сервером перед покупкой.</span></div>
@@ -69,7 +69,7 @@
 (() => {
  const form=document.querySelector('.rare-buy-form');if(!form)return;
  const serial=form.querySelector('#rare-edition'),bg=form.querySelector('#rare-background'),out=form.querySelector('#rare-price');
- function update(){const n=Number(serial.selectedOptions[0]?.dataset.serial||1);const extra=Number(bg.selectedOptions[0]?.textContent.match(/\+(\d+)/)?.[1]||0);let base=n===1?20000:Math.max(500,20000-(Math.floor((n-1)/10)+1)*1000);out.textContent=(base+extra).toLocaleString('ru-RU')+' фонов';}
+ function update(){const option=serial.selectedOptions[0];const key=bg.value;const price=Number(option?.dataset[key]||20000);out.textContent=price.toLocaleString('ru-RU')+' фонов';}
  serial.addEventListener('change',update);bg.addEventListener('change',update);update();
 })();
 </script>
