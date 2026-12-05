@@ -6,7 +6,7 @@
   <div class="fons-balance"><small>ТВОЙ БАЛАНС</small><b>🪙 {{ balance }}</b><span>фонов</span></div>
 </div>
 <section class="rare-intro panel">
-  <div><span class="rare-kicker">LIMITED SERIES · RARE</span><h2>Каждая коллекция живёт по своим правилам.</h2><p>Новый экземпляр каждой серии выпускается раз в минуту. Номер и фон выбираются при покупке. Это внутренняя коллекция Pixora: экземпляры и расчёты существуют только в фонax.</p></div>
+  <div><span class="rare-kicker">LIMITED SERIES · RARE</span><h2>Каждая коллекция живёт по своим правилам.</h2><p>Новый экземпляр каждой серии выпускается раз в минуту. Номер и фон выбираются при покупке. Это внутренняя коллекция Pixora: экземпляры и расчёты существуют только в фонах.</p></div>
   <div class="rare-orbit"><span>✦</span><b>RARE</b><small>PIXORA</small></div>
 </section>
 <div class="rare-section-heading"><div><span class="eyebrow">10 ORIGINAL SERIES</span><h2>Выбери коллекцию</h2></div><a href="#market">Торговая площадка ↗</a></div>
@@ -42,7 +42,7 @@
   <div class="section-heading"><div><h2>Моя коллекция</h2><span>Твои экземпляры и управление продажей</span></div></div>
   {% if inventory %}
   <div class="rare-owned-grid">{% for edition in inventory %}
-    <article class="rare-owned-card rare-{{ rare_catalog[edition.gift_key].style }}">
+    <article class="rare-owned-card rare-{{ rare_catalog[edition.gift_key].style }} rare-bg-{{ edition.background_key or 'aurora' }}">
       <span class="rare-label">RARE · #{{ "%04d"|format(edition.serial_number) }}</span><span class="rare-owned-character">{{ rare_catalog[edition.gift_key].character }}</span>
       <b>{{ rare_catalog[edition.gift_key].name }}</b><small>{{ rare_backgrounds[edition.background_key or 'aurora'].name }}</small>
       {% if edition.listed_price %}<em>На продаже · {{ edition.listed_price }} фонов</em><form method="post" action="{{ url_for('unlist_rare_gift', edition_id=edition.id) }}"><button class="button button-ghost" type="submit">Снять с продажи</button></form>
