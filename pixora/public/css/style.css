@@ -95,3 +95,14 @@
 .gift-standard:nth-child(3n)>span{animation-delay:-.8s}.gift-standard:nth-child(3n+1)>span{animation-delay:-1.4s}
 @keyframes standardGiftFloat{50%{transform:translateY(-5px) rotate(5deg) scale(1.06)}}
 .gift-standard{transition:transform .2s,border-color .2s}.gift-standard:hover{transform:translateY(-4px);border-color:#b99aff77}
+
+/* Actual chosen collectible background skins */
+.rare-bg-aurora:before{background:radial-gradient(circle at 50% 28%,#b8fff588,transparent 42%),linear-gradient(145deg,#237b88,#47316e)}
+.rare-bg-neon:before{background:radial-gradient(circle at 50% 28%,#ff9ef888,transparent 42%),linear-gradient(145deg,#9c2b83,#27205b)}
+.rare-bg-ocean:before{background:radial-gradient(circle at 50% 28%,#a0f5ff88,transparent 42%),linear-gradient(145deg,#176e9d,#172b56)}
+.rare-bg-obsidian:before{background:radial-gradient(circle at 50% 28%,#ffe6a288,transparent 42%),linear-gradient(145deg,#55515f,#17151d)}
+.rare-bg-prism:before{background:radial-gradient(circle at 50% 28%,#ffffff99,transparent 42%),linear-gradient(135deg,#8b54c9,#d65f91 48%,#317fa9)}
+.rare-chat-gift{display:grid;gap:6px;padding:10px 12px;border:1px solid #f1d1ff55;border-radius:12px;background:linear-gradient(135deg,#38274e,#242037);box-shadow:inset 0 0 22px #b68aff18}
+.rare-chat-gift>span{font-size:8px;font-weight:900;letter-spacing:1.5px;color:#e2c5ff}
+.rare-chat-gift>b{font-size:12px;line-height:1.55;color:#fff}
+.rare-chat-gift>small{font-size:9px;color:#c5b7d8}
