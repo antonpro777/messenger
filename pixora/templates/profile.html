@@ -14,7 +14,7 @@
 <section class="received-gifts">
   <div class="section-heading"><h2>Коллекция RARE</h2><span>{{ owned_rare|length }} экземпляров</span></div>
   <div class="rare-profile-grid">{% for edition in owned_rare[:12] %}
-    <div class="rare-profile-card rare-{{ rare_catalog[edition.gift_key].style }}"><span class="rare-label">RARE · #{{ "%04d"|format(edition.serial_number) }}</span><b>{{ rare_catalog[edition.gift_key].character }}</b><strong>{{ rare_catalog[edition.gift_key].name }}</strong><small>{{ rare_backgrounds[edition.background_key or 'aurora'].name }}</small></div>
+    <div class="rare-profile-card rare-{{ rare_catalog[edition.gift_key].style }} rare-bg-{{ edition.background_key or 'aurora' }}"><span class="rare-label">RARE · #{{ "%04d"|format(edition.serial_number) }}</span><b>{{ rare_catalog[edition.gift_key].character }}</b><strong>{{ rare_catalog[edition.gift_key].name }}</strong><small>{{ rare_backgrounds[edition.background_key or 'aurora'].name }}</small></div>
   {% endfor %}</div>
 </section>
 {% endif %}
