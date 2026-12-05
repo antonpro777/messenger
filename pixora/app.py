@@ -11,6 +11,7 @@ from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 from sqlalchemy import func, or_
+from rare_gifts import register_rare_gifts
 
 BASE_DIR = Path(__file__).resolve().parent
 UPLOAD_DIR = Path(os.environ.get("UPLOAD_FOLDER", BASE_DIR / "static" / "uploads"))
@@ -178,7 +179,6 @@ def load_user(user_id):
 @app.route("/css/<path:filename>")
 def public_css(filename):
     return send_from_directory(BASE_DIR / "public" / "css", filename)
-
 
 @app.context_processor
 def inject_globals():
@@ -357,8 +357,7 @@ def sign_video_upload():
         payload = response.json()
         token = payload.get("token")
         if not token:
-            return {"error": "Хранилище не вернуло токен загрузки."}, 502
-        project_ref = storage_url.split("//", 1)[-1].split(".", 1)[0]
+            return {"error": "Хранилище не вернуло токен загрузки."}, 502        project_ref = storage_url.split("//", 1)[-1].split(".", 1)[0]
         return {"path": path, "token": token, "content_type": content_type, "is_pixo": is_pixo, "endpoint": f"https://{project_ref}.storage.supabase.co/storage/v1/upload/resumable"}
     except (requests.RequestException, ValueError):
         return {"error": "Хранилище временно недоступно."}, 502
@@ -537,8 +536,7 @@ def view_story(story_id):
 
 @app.route("/u/<username>/<kind>")
 def connections(username, kind):
-    user = User.query.filter_by(username=username.lower()).first_or_404()
-    if kind == "followers":
+    user = User.query.filter_by(username=username.lower()).first_or_404()    if kind == "followers":
         ids = db.session.query(Follow.follower_id).filter_by(followed_id=user.id).subquery()
         people = User.query.filter(User.id.in_(ids)).order_by(User.username.asc()).all()
         heading = "Подписчики"
@@ -685,6 +683,11 @@ GIFT_CATALOG = {
     "star": {"name": "Звезда", "emoji": "⭐", "price": 30},
     "crown": {"name": "Корона", "emoji": "👑", "price": 50},
     "rocket": {"name": "Ракета", "emoji": "🚀", "price": 100},
+    "mooncat": {"name": "Лунный кот", "emoji": "🐈‍⬛", "price": 150},
+    "crystal": {"name": "Кристальная бабочка", "emoji": "🦋", "price": 220},
+    "cloud": {"name": "Облачный дух", "emoji": "☁️", "price": 300},
+    "comet": {"name": "Комета", "emoji": "☄️", "price": 380},
+    "dragon": {"name": "Мини-дракон", "emoji": "🐉", "price": 500},
 }
 
 
@@ -693,15 +696,18 @@ def fons_balance(user_id):
     return int(total or 0)
 
 
+register_rare_gifts(app, db, User, Message, FonsTransaction, fons_balance)
+
+
 @app.route("/shop", methods=["GET", "POST"])
 @login_required
 def gift_shop():
     if request.method == "POST":
         recipient_name = request.form.get("recipient", "").strip().lower()
         gift_key = request.form.get("gift", "")
-        recipient = User.query.filter_by(username=recipient_name).first()
+        recipient = current_user if not recipient_name or recipient_name == current_user.username else User.query.filter_by(username=recipient_name).first()
         gift = GIFT_CATALOG.get(gift_key)
-        if not recipient or recipient.id == current_user.id or not gift:
+        if not recipient or not gift:
             flash("Проверь получателя и выбранный подарок.", "error")
             return redirect(url_for("gift_shop"))
         db.session.query(User.id).filter(User.id == current_user.id).with_for_update().first()
@@ -717,7 +723,6 @@ def gift_shop():
         return redirect(url_for("gift_shop"))
     gifts = GiftSent.query.filter_by(recipient_id=current_user.id).order_by(GiftSent.created_at.desc()).limit(30).all()
     return render_template("shop.html", catalog=GIFT_CATALOG, balance=fons_balance(current_user.id), gifts=gifts)
-
 
 @app.route("/settings", methods=["GET", "POST"])
 @login_required
