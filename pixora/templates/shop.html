@@ -1,5 +1,11 @@
 {% extends "base.html" %}
-{% block title %}Магазин фонов{% endblock %}
+{% block title %}Магазин фонов
+<section class="shop-panel panel rare-entry-panel">
+  <div class="rare-entry-copy"><span class="rare-kicker">LIMITED · RARE</span><h2>Коллекционные подарки Pixora</h2><p>10 авторских серий, редкие номера, анимированные персонажи и уникальные фоны.</p><a class="button button-primary" href="{{ url_for('rare_shop') }}">Открыть RARE-каталог ↗</a></div>
+  <div class="rare-entry-symbol">✦<span>RARE</span></div>
+</section>
+
+{% endblock %}
 {% block content %}
 <div class="page-heading"><div><div class="eyebrow">PIXORA ECONOMY</div><h1>Фоны и <span>подарки.</span></h1><p>Получай фоны за лайки и отправляй подарки авторам.</p></div><div class="fons-balance"><small>ТВОЙ БАЛАНС</small><b>🪙 {{ balance }}</b><span>фонов</span></div></div>
 <section class="fons-how panel"><b>Как зарабатывать</b><p>Автор получает <strong>10 фонов</strong> за лайк. От одного пользователя автору засчитываются первые <strong>5 лайков</strong> под разными публикациями — максимум 50 фонов от одного человека. Повторные лайки и снятие лайка не позволяют получить награду повторно.</p></section>
