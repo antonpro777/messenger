@@ -50,3 +50,43 @@
 .gift-card>span,.gift-tile>span{font-size:34px}.gift-card b,.gift-tile b{font-size:12px}.gift-card small,.gift-tile small{font-size:10px;color:var(--muted)}
 .received-gifts{margin:24px 0}
 @media(max-width:720px){.shop-send{grid-template-columns:1fr}.fons-balance{min-width:110px}.gift-catalog,.gift-wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Pixora RARE collectible gifts */
+.rare-kicker{display:inline-block;color:#c8adff;font-size:9px;font-weight:900;letter-spacing:2px}
+.rare-intro{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:20px 0 30px;padding:28px;background:radial-gradient(circle at 10% 10%,#7253a955,transparent 45%),linear-gradient(130deg,#211b32,#171520)}
+.rare-intro h2{font:800 clamp(20px,3vw,30px) Manrope;margin:10px 0 8px;letter-spacing:-1px}
+.rare-intro p{max-width:650px;color:#aaa3b8;font-size:12px;line-height:1.7;margin:0}
+.rare-orbit{width:112px;height:112px;border-radius:50%;flex:none;display:grid;place-content:center;justify-items:center;background:radial-gradient(circle,#3c3154,#171420 68%);border:1px solid #b99aff70;box-shadow:0 0 40px #a17bff33,inset 0 0 24px #c09dff22;animation:rareOrbit 6s ease-in-out infinite}
+.rare-orbit span{font-size:20px;color:#f2d7ff}.rare-orbit b{font:900 23px Manrope;letter-spacing:2px}.rare-orbit small{font-size:8px;letter-spacing:3px;color:#bba7e8}
+@keyframes rareOrbit{50%{transform:translateY(-7px) rotate(4deg);box-shadow:0 0 55px #a17bff55,inset 0 0 24px #c09dff33}}
+.rare-section-heading{display:flex;justify-content:space-between;align-items:end;margin:28px 0 16px}.rare-section-heading h2{margin:4px 0 0;font:800 22px Manrope}.rare-section-heading>a{font-size:11px;color:#c7adff}
+.rare-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.rare-card,.rare-owned-card,.rare-profile-card{position:relative;overflow:hidden;border:1px solid #ffffff20;border-radius:17px;background:#242032;isolation:isolate}
+.rare-card{min-height:178px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s,border-color .25s,box-shadow .25s}
+.rare-card:hover{transform:translateY(-5px);border-color:#d5b8ff88;box-shadow:0 12px 35px #0005}
+.rare-card:before,.rare-owned-card:before,.rare-profile-card:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.95;background:radial-gradient(circle at 50% 30%,#ffffff28,transparent 48%),linear-gradient(145deg,#59427d,#171521)}
+.rare-label{position:relative;z-index:1;align-self:flex-start;padding:5px 8px;border:1px solid #ffffff50;border-radius:20px;background:#08071166;color:#fff;font-size:8px;font-weight:900;letter-spacing:1.5px}
+.rare-card-character{position:relative;z-index:1;align-self:center;font-size:56px;line-height:1.2;filter:drop-shadow(0 8px 8px #0006);animation:rareFloat 3.2s ease-in-out infinite}
+.rare-card-meta{position:relative;z-index:1;display:grid;gap:4px}.rare-card-meta b{font:800 13px Manrope}.rare-card-meta small{font-size:9px;color:#e0d8ee}.rare-card-meta em{font-size:9px;color:#f1d8ff;font-style:normal;margin-top:3px}
+@keyframes rareFloat{50%{transform:translateY(-7px) rotate(-4deg)}}
+.rare-flash:before{background:radial-gradient(circle at 50% 32%,#ffe99c88,transparent 40%),linear-gradient(145deg,#f29b37,#43205e)}
+.rare-cybermesh:before{background:radial-gradient(circle at 50% 35%,#5fffe988,transparent 40%),linear-gradient(145deg,#075d69,#15162e)}
+.rare-supermap:before{background:radial-gradient(circle at 50% 35%,#ffe28c88,transparent 40%),linear-gradient(145deg,#4d76b8,#38204e)}
+.rare-flashcap:before{background:radial-gradient(circle at 50% 35%,#ffb5ee88,transparent 40%),linear-gradient(145deg,#b14b9b,#291d52)}
+.rare-cashsheet:before{background:radial-gradient(circle at 50% 35%,#c8ff8c88,transparent 40%),linear-gradient(145deg,#3b7b53,#1c2433)}
+.rare-flashmash:before{background:radial-gradient(circle at 50% 35%,#ffdc8c88,transparent 40%),linear-gradient(145deg,#b75c39,#3c2055)}
+.rare-pepemash:before{background:radial-gradient(circle at 50% 35%,#9aff9c88,transparent 40%),linear-gradient(145deg,#23865d,#19233e)}
+.rare-grindflash:before{background:radial-gradient(circle at 50% 35%,#9ce7ff88,transparent 40%),linear-gradient(145deg,#3974b9,#302044)}
+.rare-flangemaple:before{background:radial-gradient(circle at 50% 35%,#ffd09c88,transparent 40%),linear-gradient(145deg,#b65c49,#382344)}
+.rare-meeplemap:before{background:radial-gradient(circle at 50% 35%,#d3a4ff88,transparent 40%),linear-gradient(145deg,#6845a8,#1e2949)}
+.rare-entry-panel{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:28px 0;background:radial-gradient(circle at 85% 20%,#7652a855,transparent 40%),linear-gradient(120deg,#221b32,#191722)}
+.rare-entry-copy h2{font:800 22px Manrope;margin:7px 0}.rare-entry-copy p{font-size:12px;color:var(--muted);margin:0 0 15px}.rare-entry-symbol{width:94px;height:94px;flex:none;border-radius:25px;display:grid;place-content:center;justify-items:center;background:linear-gradient(145deg,#9b78ff,#ef77bd);box-shadow:0 12px 35px #9b78ff40;transform:rotate(8deg);font-size:28px}.rare-entry-symbol span{font:900 12px Manrope;letter-spacing:2px}
+.rare-detail{margin:26px 0}.rare-detail .section-heading{align-items:start}.rare-detail .section-heading h2{font:800 24px Manrope;margin:6px 0}.rare-detail .section-heading p{font-size:11px;color:var(--muted);margin:0}
+.rare-detail-preview{min-height:145px;border-radius:16px;display:grid;place-content:center;justify-items:center;gap:6px;position:relative;overflow:hidden;margin:14px 0 22px;background:#332344}.rare-detail-preview:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#ffffff2b,transparent 50%)}.rare-detail-preview span{font-size:54px;z-index:1;filter:drop-shadow(0 8px 10px #0008);animation:rareFloat 3s ease-in-out infinite}.rare-detail-preview b,.rare-detail-preview small{z-index:1}.rare-detail-preview b{font:800 17px Manrope}.rare-detail-preview small{font-size:8px;letter-spacing:3px}
+.rare-buy-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:end}.rare-buy-form label{display:grid;gap:7px;font-size:11px;color:#c9c1d5}.rare-buy-form label small{color:var(--muted);font-size:9px}.rare-buy-form input,.rare-buy-form select,.rare-list-form input{width:100%;min-width:0;padding:12px;background:#111018;border:1px solid var(--line);border-radius:10px;color:white}.rare-price-preview{display:grid;gap:4px;padding:12px;border:1px solid #ad8bff44;border-radius:12px;background:#2a2140}.rare-price-preview small{font-size:8px;letter-spacing:1.5px;color:#c7b2ef}.rare-price-preview b{font-size:17px}.rare-price-preview span{font-size:9px;color:var(--muted)}.rare-buy-form>button{min-height:44px}
+.rare-empty{text-align:center;padding:25px;border:1px dashed #65527d;border-radius:14px}.rare-empty>span{font-size:28px}.rare-empty b{display:block;margin:8px}.rare-empty p{font-size:11px;color:var(--muted)}
+.rare-owned-grid,.rare-profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}.rare-owned-card{padding:14px;display:grid;justify-items:center;gap:8px;text-align:center;min-width:0}.rare-owned-character{font-size:42px;filter:drop-shadow(0 6px 7px #0008);animation:rareFloat 3s ease-in-out infinite}.rare-owned-card>b{font:800 12px Manrope}.rare-owned-card>small,.rare-owned-card>em{font-size:9px;color:#eee;font-style:normal}.rare-owned-card>strong{font-size:12px}.rare-list-form{display:flex;gap:6px;width:100%;flex-wrap:wrap}.rare-list-form input{flex:1;min-width:90px;padding:9px;font-size:10px}.rare-list-form .button,.rare-owned-card form .button{font-size:9px;padding:9px 11px}
+.rare-profile-card{padding:13px;display:grid;justify-items:center;gap:5px;text-align:center;min-height:125px}.rare-profile-card>b{font-size:34px}.rare-profile-card>strong{font-size:11px}.rare-profile-card>small{font-size:9px;color:#eee}
+@media(max-width:950px){.rare-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.rare-intro{padding:19px}.rare-orbit{width:76px;height:76px}.rare-orbit b{font-size:17px}.rare-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.rare-card{min-height:160px;padding:12px}.rare-card-character{font-size:46px}.rare-buy-form{grid-template-columns:1fr}.rare-section-heading{align-items:start;gap:10px}.rare-section-heading h2{font-size:18px}.rare-entry-symbol{width:68px;height:68px;border-radius:18px}.rare-entry-copy h2{font-size:17px}}
