@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}RARE Gifts · Pixora{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><div class="eyebrow">PIXORA COLLECTIBLES</div><h1>Коллекция <span>RARE.</span></h1><p>Уникальные персонажи, лимитированные номера и собственные фоны.</p></div>
+  <div class="fons-balance"><small>ТВОЙ БАЛАНС</small><b>🪙 {{ balance }}</b><span>фонов</span></div>
+</div>
+<section class="rare-intro panel">
+  <div><span class="rare-kicker">LIMITED SERIES · RARE</span><h2>Каждая коллекция живёт по своим правилам.</h2><p>Новый экземпляр каждой серии выпускается раз в минуту. Номер и фон выбираются при покупке. Это внутренняя коллекция Pixora: экземпляры и расчёты существуют только в фонax.</p></div>
+  <div class="rare-orbit"><span>✦</span><b>RARE</b><small>PIXORA</small></div>
+</section>
+<div class="rare-section-heading"><div><span class="eyebrow">10 ORIGINAL SERIES</span><h2>Выбери коллекцию</h2></div><a href="#market">Торговая площадка ↗</a></div>
+<div class="rare-grid">
+{% for key, gift in rare_catalog.items() %}
+<a class="rare-card rare-{{ gift.style }}" href="{{ url_for('rare_shop', gift=key) }}">
+  <span class="rare-label">RARE</span><span class="rare-card-character">{{ gift.character }}</span>
+  <span class="rare-card-meta"><b>{{ gift.name }}</b><small>{{ gift.mood }}</small><em>{% if rare_stock_count(key) %}{{ rare_stock_count(key) }} доступно{% else %}Ожидание выпуска{% endif %}</em></span>
+</a>
+{% endfor %}
+</div>
+
+{% if selected_key %}
+{% set selected = rare_catalog[selected_key] %}
+<section class="shop-panel panel rare-detail" id="selected">
+  <div class="section-heading"><div><span class="rare-kicker">SELECTED COLLECTION</span><h2>{{ selected.name }}</h2><p>{{ selected.mood }}</p></div><a href="{{ url_for('rare_shop') }}">Все коллекции</a></div>
+  <div class="rare-detail-preview rare-{{ selected.style }}"><span>{{ selected.character }}</span><b>{{ selected.name }}</b><small>RARE ORIGINAL SERIES</small></div>
+  {% if available_editions %}
+  <form class="rare-buy-form" method="post" action="{{ url_for('buy_rare_gift') }}">
+    <label>Номер экземпляра<select name="edition_id" id="rare-edition" required>{% for edition in available_editions %}<option value="{{ edition.id }}" data-serial="{{ edition.serial_number }}">#{{ "%04d"|format(edition.serial_number) }} · {{ edition.minted_at.strftime('%d.%m.%Y %H:%M') }}</option>{% endfor %}</select></label>
+    <label>Фон<select name="background" id="rare-background" required>{% for bg_key, bg in rare_backgrounds.items() %}<option value="{{ bg_key }}">{{ bg.name }} · +{{ bg.extra }} фонов</option>{% endfor %}</select></label>
+    <label>Кому подарить <small>(оставь пустым, чтобы купить себе)</small><input name="recipient" placeholder="username получателя"></label>
+    <div class="rare-price-preview"><small>СТОИМОСТЬ</small><b id="rare-price">20 000 фонов + фон</b><span>Цена рассчитывается сервером перед покупкой.</span></div>
+    <button class="button button-primary" type="submit">Купить экземпляр</button>
+  </form>
+  {% else %}
+  <div class="rare-empty"><span>⌛</span><b>Пока нет доступных экземпляров</b><p>Первый номер этой коллекции появится после первого минутного выпуска.</p></div>
+  {% endif %}
+</section>
+{% endif %}
+
+<section class="shop-panel panel" id="inventory">
+  <div class="section-heading"><div><h2>Моя коллекция</h2><span>Твои экземпляры и управление продажей</span></div></div>
+  {% if inventory %}
+  <div class="rare-owned-grid">{% for edition in inventory %}
+    <article class="rare-owned-card rare-{{ rare_catalog[edition.gift_key].style }}">
+      <span class="rare-label">RARE · #{{ "%04d"|format(edition.serial_number) }}</span><span class="rare-owned-character">{{ rare_catalog[edition.gift_key].character }}</span>
+      <b>{{ rare_catalog[edition.gift_key].name }}</b><small>{{ rare_backgrounds[edition.background_key or 'aurora'].name }}</small>
+      {% if edition.listed_price %}<em>На продаже · {{ edition.listed_price }} фонов</em><form method="post" action="{{ url_for('unlist_rare_gift', edition_id=edition.id) }}"><button class="button button-ghost" type="submit">Снять с продажи</button></form>
+      {% else %}<form class="rare-list-form" method="post" action="{{ url_for('list_rare_gift', edition_id=edition.id) }}"><input type="number" name="price" min="500" max="100000" placeholder="Цена в фонах" required><button class="button button-ghost" type="submit">Выставить</button></form>{% endif %}
+    </article>
+  {% endfor %}</div>
+  {% else %}<p class="muted">Пока пусто. Купи первый экземпляр, чтобы начать коллекцию.</p>{% endif %}
+</section>
+
+<section class="shop-panel panel" id="market">
+  <div class="section-heading"><div><h2>Торговая площадка</h2><span>Экземпляры других пользователей</span></div></div>
+  {% if listings %}
+  <div class="rare-owned-grid">{% for edition in listings %}
+    <article class="rare-owned-card rare-{{ rare_catalog[edition.gift_key].style }}">
+      <span class="rare-label">RARE · #{{ "%04d"|format(edition.serial_number) }}</span><span class="rare-owned-character">{{ rare_catalog[edition.gift_key].character }}</span>
+      <b>{{ rare_catalog[edition.gift_key].name }}</b><small>{{ rare_backgrounds[edition.background_key or 'aurora'].name }} · @{{ edition.owner.username }}</small>
+      <strong>{{ edition.listed_price }} фонов</strong>
+      {% if edition.owner_id != current_user.id %}<form method="post" action="{{ url_for('buy_listed_rare_gift', edition_id=edition.id) }}"><button class="button button-primary" type="submit">Купить</button></form>{% else %}<small>Твой лот</small>{% endif %}
+    </article>
+  {% endfor %}</div>
+  {% else %}<p class="muted">Пока никто не выставил экземпляры. Здесь появятся предложения пользователей.</p>{% endif %}
+</section>
+<script>
+(() => {
+ const form=document.querySelector('.rare-buy-form');if(!form)return;
+ const serial=form.querySelector('#rare-edition'),bg=form.querySelector('#rare-background'),out=form.querySelector('#rare-price');
+ function update(){const n=Number(serial.selectedOptions[0]?.dataset.serial||1);const extra=Number(bg.selectedOptions[0]?.textContent.match(/\+(\d+)/)?.[1]||0);let base=n===1?20000:Math.max(500,20000-(Math.floor((n-1)/10)+1)*1000);out.textContent=(base+extra).toLocaleString('ru-RU')+' фонов';}
+ serial.addEventListener('change',update);bg.addEventListener('change',update);update();
+})();
+</script>
+{% endblock %}
